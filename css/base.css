@@ -94,7 +94,7 @@ select, input[type="number"] { font: inherit; width: 100%; min-width: 0; padding
 .stat-label { color: var(--muted); font-size: 0.9em; }
 .stat-note { color: var(--muted); font-size: 0.75em; }
 
-.map { height: 360px; width: 100%; background: var(--grid); }
+.map { height: 360px; width: 100%; background: var(--grid); position: relative; z-index: 0; isolation: isolate; }
 .chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .chart-grid .card { margin-bottom: 0; }
 .chart-grid .card.wide { grid-column: 1 / -1; }
