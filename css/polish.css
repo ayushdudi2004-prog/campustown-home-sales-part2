@@ -1,0 +1,39 @@
+/* polish.css - design round 3: loading and empty states, small finishing touches. */
+.loading { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); color: var(--muted); font-weight: 500; }
+.loading p { margin: 0; }
+.spinner { width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--border); border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.load-error { margin: 24px auto; max-width: 720px; padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--neg); background: var(--accent-soft); color: var(--text); font-weight: 500; }
+
+.empty-state { border-radius: var(--radius); background: var(--surface); padding: 48px 24px; border: 1px dashed var(--quiet); }
+.empty-state h3 { font-size: 1.3rem; }
+.empty-state p { color: var(--muted); max-width: 46ch; margin: 0 auto 16px; }
+.empty-cell { padding: 32px 12px; font-style: italic; }
+
+.map { border-radius: var(--radius-sm); border: 1px solid var(--border); overflow: hidden; margin-top: 8px; }
+.leaflet-container { font-family: var(--font-body); background: var(--surface-2); }
+.leaflet-tooltip { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); font-weight: 500; }
+.leaflet-tooltip-top::before { border-top-color: var(--border); }
+:root[data-theme="dark"] .leaflet-control-attribution { background: rgba(12, 20, 36, 0.8); color: var(--muted); }
+:root[data-theme="dark"] .leaflet-control-attribution a { color: var(--blue); }
+.leaflet-control-zoom a { color: #14213d; }
+
+.stat { transition: transform 0.15s, box-shadow 0.15s; }
+.stat:hover { transform: translateY(-2px); }
+.hero h1 { text-wrap: balance; }
+.q-head h3 { text-wrap: balance; }
+.chart-box { margin-top: 4px; }
+.chart-note { margin: 8px 0 0; }
+.table-card .data-table { margin-top: 8px; }
+.answer strong { color: var(--text); }
+.site-footer p { margin: 0; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  .site-header, .filters-panel, .map-card, .btn { display: none !important; }
+  .explore-grid { display: block; }
+}
