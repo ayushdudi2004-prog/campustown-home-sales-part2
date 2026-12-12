@@ -1,51 +1,53 @@
-# [Your site's title]
+# College-Town Home Sales Explorer
 
-## Start here (delete this section before you submit)
+**Live site: https://ayushdudi2004-prog.github.io/campustown-home-sales-part2/**
 
-This repository is your starting point for the Home Sales case. It already holds the dataset, its description sheet, project instructions for your AI coding agent, and outlines of the README and agent log that the case asks for.
+## What this site answers
 
-1. **Turn on GitHub Pages.** In this repository, open **Settings**, then **Pages**. Under "Build and deployment," set **Source** to **GitHub Actions**. GitHub may suggest workflows to add. Skip them: this repository already has one, `.github/workflows/pages.yml`.
-2. **Publish for the first time.** Open the **Actions** tab, choose **Publish site to GitHub Pages** in the sidebar, click **Run workflow**, then click **Run workflow** again to confirm. If the tab already shows a failed run from when you created the repository, that's expected: Pages wasn't turned on yet. When the new run shows a green check, your site is at `https://your-username.github.io/your-repo-name/`. It shows a placeholder page until you replace `index.html`.
+A report and explorer for 35,442 home sales near 11 US university campuses (collected March 2026). It answers ten business questions, each with a written answer computed from the data and a chart:
 
-    From then on, every push to the main branch publishes the site within a few minutes. If the live site doesn't show a change, open the **Actions** tab. A red X means the publish failed, and the run's log says why.
-3. **Open the repository in your AI coding agent.** Its project instructions are in `AGENTS.md`. If your agent reads its instructions from a file with a different name, check its documentation and copy `AGENTS.md` to that name. Add to the instructions as you learn what your agent needs.
-4. **Read `docs/data_description_sheet.md`** before you ask the agent for any analysis.
-5. **Build in small steps,** as the setup guide describes. Add an entry to `AGENT_LOG.md` each time you work with the agent.
-6. **Fill in every section below** before you submit.
+- **Q1 to Q6 (full dataset):** which city has the highest median sale price; which city's mean price sits furthest above its median; how the price rule changes the ranking of cities by mean price; the 2024 to 2025 change in median price for each campus area; median days on market by campus area; and annual property tax as a percent of sale price by campus area.
+- **Q7 to Q10 (visitor settings, recomputed live):** the lowest-priced city for a chosen number of bedrooms; the fastest-selling city in a chosen price range; sales per month for a chosen city and year; and the median distance to campus for a chosen campus area, budget and minimum number of bedrooms.
 
-| Path | What it is |
-|---|---|
-| `index.html` | A placeholder page. Replace it with your site. |
-| `data/college_town_home_sales.csv` | The dataset, version 1.0: 35,442 rows. Your site reads this file. |
-| `data/college_town_home_sales.xlsx`, `.sqlite`, `.duckdb`, `.parquet` | The same data in Excel, SQLite, DuckDB and Parquet formats, with identical values |
-| `docs/data_description_sheet.md` | What every column means, and five problems in the data |
-| `AGENTS.md` | Project instructions for your AI coding agent |
-| `AGENT_LOG.md` | Your agent log |
-| `scripts/` | Scripts that make smaller data files for the site |
-| `.github/workflows/pages.yml` | Publishes the site to GitHub Pages each time you push to main. It publishes your files as they are. If you switch to a framework that needs a build step, have your agent update it. |
+The page also has an **Explore** section with filters (campus area or city, year, bedrooms, price, distance to campus, year built, garage, basement, fireplace), a campus map that filters the page, a side-by-side comparison of two places, a sortable results table, light and dark modes, and shareable links (the filters are stored in the page address). Two short **Insights** sections cover a data-quality problem (impossible prices) and what it was like to build this with a coding agent.
 
-Don't edit any of the five dataset files. Your site needs only the CSV file. The other formats make it easier to check numbers a second way, for example with a pivot table in Excel or a SQL query on the SQLite file. In SQLite and DuckDB, the table is named `home_sales`.
+## How it was built
 
-## What this site is for
+I directed a coding agent (Claude, in a Claude Code session on claude.ai, model Claude Sonnet 5.5) to write the site. It is plain HTML, CSS and JavaScript with no build step, and it loads the CSV in the browser with PapaParse. Charts use Chart.js, the map uses Leaflet with CARTO map tiles, and the fonts (Inter and Fraunces) come from Google Fonts.
 
-_Replace this line with your site's question and audience, or a short description of the site._
+How the work was checked:
 
-## Live site
+- All ten answers are computed in `js/calc.js`. The agent tested that file against a separate pandas calculation on a made-up dataset that contains the data's known problems (a $0 sale, a $81 million sale, a $1,000,000,000 tax bill, blank dates, prices of exactly $10,000 and $5,000,000).
+- A headless browser test checked the filters, map selection, slider and number inputs, sorting, theme toggle, shareable links, the empty state and the phone layout.
 
-https://your-username.github.io/your-repo-name/
+The design was improved over several rounds, each its own commit: a first working version, then typography, palette and layout; controls and interaction details; and chart finish and polish. The commit history shows each round.
 
 ## Data notes
 
-_Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
+- **Price rule:** only sales from $10,000 to $5,000,000, inclusive, count as having a valid price. Q2 and Q3 use all rows on purpose, and Q9 counts every sale that has a sale date.
+- **Days on market** is contract date minus list date, only for sales that have both dates (28,042 of 35,442). A blank date is never treated as zero.
+- **Price per square foot** is only computed when living area is at least 300 sq ft.
+- **Property tax (Q6)** uses sales with a valid price and a tax amount above $0 and below 10% of the sale price, which removes obvious errors such as a $1,000,000,000 tax bill.
+- **Medians** are used instead of means, except where a question asks for the mean.
+- **Missing values:** blank garage, basement and fireplace values are "Unknown", not "No".
+- **No deduplication by address:** some addresses appear more than once (mostly condo units in State College), so every sale is kept and `listing_id` is the key.
+- The `home_type` column is not used because the data description sheet says it is unreliable.
 
-## Tools we used
+The full list of rules is also on the site, in the "Data and methods" section.
 
-_Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
+## Repository layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The page |
+| `css/` | `base.css` (layout), `theme.css` (type, palette, spacing), `controls.css` (controls and interaction), `polish.css` (loading and empty states) |
+| `js/calc.js` | Data rules and the answers to Q1 to Q10 |
+| `js/charts.js` | Shared Chart.js styling and number formats |
+| `js/app.js` | Filters, map, comparison, table and page wiring |
+| `data/` | The dataset in five formats (unchanged) |
+| `docs/data_description_sheet.md` | What every column means |
+| `AGENT_LOG.md` | Log of the work done with the coding agent |
 
 ## Citation
 
 College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.
-
-## Who did what
-
-_For teams: replace this line with each member's name and what they did. If you worked alone, delete this section._
