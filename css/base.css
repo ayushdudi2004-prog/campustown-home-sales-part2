@@ -165,3 +165,6 @@ select, input[type="number"] { font: inherit; width: 100%; min-width: 0; padding
   .data-table td.empty-cell { display: block; text-align: center; }
   .data-table td.empty-cell::before { content: none; }
 }
+
+/* Dark map: darken the OpenStreetMap tiles (no key-free dark tile set exists) */
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }

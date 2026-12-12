@@ -717,15 +717,15 @@
 
   /* ---------- map ---------- */
   function tileUrl() {
-    return 'https://{s}.basemaps.cartocdn.com/' + (currentTheme() === 'dark' ? 'dark_all' : 'light_all') + '/{z}/{x}/{y}{r}.png';
+    return 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   }
 
   function setTiles() {
     if (!map || !window.L) return;
     if (tiles) map.removeLayer(tiles);
     tiles = window.L.tileLayer(tileUrl(), {
-      maxZoom: 18, subdomains: 'abcd',
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
   }
 
